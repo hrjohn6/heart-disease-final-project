@@ -1,0 +1,63 @@
+---
+title: "Exploring Risk Factors for Heart Disease"
+author: "Hannah Johnson"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+## Introduction
+
+The UCI Heart Disease dataset contains information on 303 patients and includes demographic and clinical characteristics such as age, sex, chest pain type, resting blood pressure, cholesterol, maximum heart rate, and exercise-induced angina. The dataset also includes a measure indicating whether the patient was diagnosed with heart disease. The goal of this analysis is to explore characteristics associated with heart disease and describe differences between patients with and without heart disease. Specifically, this report will examine the distribution of age among patients with and without heart disease and summarize selected characteristics of the study population.
+
+## Load and prepare the data
+
+```{r setup, message=FALSE, warning=FALSE}
+# Load required packages
+library(dplyr)
+library(ggplot2)
+library(knitr)
+library(kableExtra)
+
+# Load the R scripts containing the analysis functions
+source("R/01_load_data.R")
+source("R/02_table.R")
+source("R/03_figure.R")
+
+# Import and prepare the Heart Disease dataset
+heart <- load_heart_data("data/processed.cleveland.data")
+
+# Check the first few rows
+head(heart)
+```
+
+## Descriptive table
+
+```{r table, message=FALSE, warning=FALSE}
+# Create and display the summary table
+make_heart_table(heart)
+```
+
+```
+
+The table shows the distribution of heart disease among the 303 patients in the dataset. Of the patients included in the analysis, 164 (54.1%) did not have heart disease, while 139 (45.9%) had heart disease. Therefore, the sample included a slightly larger proportion of patients without heart disease than patients with heart disease. Overall, the two groups were relatively similar in size, with heart disease present in just under half of the patients.
+
+## Figure: Age distribution
+
+```{r figure, fig.width=7, fig.height=5}
+plot_age_by_disease(heart)
+```
+
+The figure compares the ages of patients with and without heart disease. The median age was approximately 52 years for patients without heart disease and 58 years for patients with heart disease. Overall, patients with heart disease tended to be older than patients without heart disease. The figure also shows that there was a fairly wide range of ages in both groups, with one younger patient in the heart disease group appearing as an outlier.
+
+## Conclusion
+
+This analysis described the UCI Heart Disease dataset, which included 303
+patients. Overall, 139 patients (45.9%) had heart disease, while 164 patients
+(54.1%) did not. The age distribution also differed between the two groups,
+with patients with heart disease having a higher median age than patients
+without heart disease. These results provide an initial description of the
+relationship between age and heart disease in this sample. However, this
+analysis is descriptive and cannot determine whether age causes heart disease.
+Further analysis could examine other patient characteristics and use
+statistical modeling to evaluate which factors are associated with heart
+disease.
