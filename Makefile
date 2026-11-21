@@ -1,5 +1,5 @@
 # Build the HTML report with: make
-.PHONY: all report clean
+.PHONY: all report clean install
 
 all: report
 
