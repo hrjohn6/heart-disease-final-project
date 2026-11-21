@@ -61,3 +61,20 @@ Heart Disease. https://doi.org/10.24432/C52P4X
 
 The report uses the Cleveland subset. The data are included in this repository
 after you add the downloaded `processed.cleveland.data` file to `data/`.
+
+## Package Management
+
+This project uses `renv` to manage R packages and keep the project reproducible.
+To install the required packages, run:
+```bash
+make install
+```
+To update the package lockfile after adding or updating packages, run:
+```r
+renv::snapshot()
+```
+To check that packages are synchronized, run:
+```r
+renv::status()
+```
+The `renv.lock` file stores the package information needed to recreate the project environment.

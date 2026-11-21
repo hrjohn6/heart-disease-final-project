@@ -10,3 +10,5 @@ report.html: report.Rmd R/01_load_data.R R/02_table.R R/03_figure.R data/process
 
 clean:
 	rm -f report.html
+install:
+	Rscript -e 'renv::restore(prompt = FALSE)'
