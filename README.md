@@ -85,6 +85,12 @@ The Docker image is available on DockerHub:
 
 [hrjohn6docker/heart-disease-final-project](https://hub.docker.com/r/hrjohn6docker/heart-disease-final-project)
 
+##Building the Docker Image
+
+To build the image locally, run this command from the project directory:
+
+docker build -t hrjohn6docker/heart-disease-final-project .
+
 Make sure Docker Desktop is running. From the project directory, run:
 
 **Mac/Linux:**
