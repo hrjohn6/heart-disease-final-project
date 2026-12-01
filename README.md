@@ -78,3 +78,22 @@ To check that packages are synchronized, run:
 renv::status()
 ```
 The `renv.lock` file stores the package information needed to recreate the project environment.
+
+## Docker Instructions
+
+The Docker image is available on DockerHub:
+
+[hrjohn6docker/heart-disease-final-project](https://hub.docker.com/r/hrjohn6docker/heart-disease-final-project)
+
+Make sure Docker Desktop is running. From the project directory, run:
+
+**Mac/Linux:**
+```bash
+make docker-run
+```
+
+**Windows (Git Bash):**
+
+Windows users may need an extra `/` at the beginning of the mounted file paths in the Makefile.
+
+The command runs the Docker container and saves the compiled HTML report in the local `report` folder as `report.html`.
